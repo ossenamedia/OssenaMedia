@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ossena Media — Your Story, Our Lens</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0c3d6e;
+    --blue: #1a6aad;
+    --sky: #3a9bd5;
+    --mist: #b8d8f0;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0cc;
+    --sage: #4a8c6f;
+    --mint: #7bbfa0;
+    --leaf: #2d6b50;
+    --white: #ffffff;
+    --text-dark: #1a2a3a;
+    --text-mid: #3d5a70;
+    --text-light: #6a8a9a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(12, 61, 110, 0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    color: var(--cream);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo .logo-dot { color: var(--mint); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--mint); }
+
+  .nav-cta {
+    background: var(--sage) !important;
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem !important;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--leaf) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(140deg, #071e35 0%, var(--navy) 45%, #0d4060 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 5% 4rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60vw; height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,155,213,0.1) 0%, transparent 65%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: -5%;
+    width: 40vw; height: 40vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,140,111,0.1) 0%, transparent 70%);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(123,191,160,0.15);
+    border: 1px solid rgba(123,191,160,0.35);
+    color: var(--mint);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 5.5vw, 4.8rem);
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+    line-height: 1.05;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sky);
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    color: var(--mint);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .hero p {
+    color: var(--mist);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    max-width: 460px;
+    line-height: 1.75;
+  }
+
+  .hero-service-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .service-pill {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    border: 1px solid rgba(184,216,240,0.2);
+    color: var(--mist);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--sage);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--leaf); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(184,216,240,0.35);
+    color: var(--mist);
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--mint); color: var(--mint); }
+
+  /* Hero visual */
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,216,240,0.12);
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hero-card:first-child {
+    grid-column: 1 / -1;
+    background: rgba(74,140,111,0.1);
+    border-color: rgba(123,191,160,0.2);
+  }
+
+  .hero-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-card h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-card p {
+    font-size: 0.78rem;
+    color: rgba(184,216,240,0.6);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.73rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 580px;
+    line-height: 1.8;
+  }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { box-shadow: 0 12px 40px rgba(12,61,110,0.1); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+    grid-column: 1 / -1;
+  }
+
+  .service-card.featured::before { background: var(--mint); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card.featured h3 { color: var(--cream); }
+
+  .service-card p {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured p { color: var(--mist); }
+
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  .tag-blue { background: rgba(26,106,173,0.1); color: var(--blue); }
+  .tag-green { background: rgba(74,140,111,0.12); color: var(--leaf); }
+  .tag-cream { background: rgba(255,255,255,0.1); color: var(--mint); border: 1px solid rgba(123,191,160,0.25); }
+  .tag-navy { background: rgba(12,61,110,0.08); color: var(--navy); }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .about-img-block {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: 12px;
+    height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img-block::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(58,155,213,0.15);
+  }
+
+  .about-img-block::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(74,140,111,0.12);
+  }
+
+  .about-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: rgba(245,240,232,0.12);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    position: absolute;
+    top: 1.75rem;
+    left: 2.5rem;
+  }
+
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    color: var(--cream);
+    font-style: italic;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-quote-attr {
+    font-size: 0.78rem;
+    color: var(--mint);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-visual { position: relative; }
+
+  .stat-badge {
+    position: absolute;
+    top: -1.5rem; right: -1.5rem;
+    background: var(--sage);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(74,140,111,0.3);
+  }
+
+  .stat-badge strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 600;
+  }
+
+  .stat-badge span { font-size: 0.72rem; opacity: 0.85; letter-spacing: 0.04em; }
+
+  .about-text h2 { margin-bottom: 1.5rem; }
+
+  .about-text p {
+    color: var(--text-mid);
+    font-size: 0.96rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .value-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .value-list li { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .value-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .value-list li span { font-size: 0.92rem; color: var(--text-mid); }
+  .value-list li strong { color: var(--navy); font-weight: 500; }
+
+  /* PROCESS */
+  #process { background: var(--navy); }
+  #process .section-label { color: var(--mint); }
+  #process .section-title { color: var(--cream); }
+  #process .section-intro { color: var(--mist); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.4rem; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(123,191,160,0.3), transparent);
+  }
+
+  .step { text-align: center; }
+
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(123,191,160,0.12);
+    border: 1px solid rgba(123,191,160,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--mint);
+  }
+
+  .step h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .step p { font-size: 0.82rem; color: var(--mist); line-height: 1.6; opacity: 0.75; }
+
+  /* WHO IT'S FOR */
+  #who { background: var(--cream); }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .who-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 3rem 2.5rem;
+    border: 1px solid var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .who-card::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 2rem; right: 2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(74,140,111,0.1);
+    color: var(--sage);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .who-card h3 { font-size: 2rem; color: var(--navy); margin-bottom: 1rem; }
+
+  .who-card p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.5rem; }
+
+  .who-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .who-list li {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .who-list li::before { content: '→'; position: absolute; left: 0; color: var(--sage); font-size: 0.8rem; }
+
+  /* ADS SECTION */
+  #ads { background: var(--white); }
+
+  .ads-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .ads-platforms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .platform-card {
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--cream-dark);
+  }
+
+  .platform-card:first-child {
+    background: linear-gradient(135deg, #1877f2 0%, #0c56c9 100%);
+    border-color: transparent;
+    grid-column: 1 / -1;
+  }
+
+  .platform-card:nth-child(2) {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-color: transparent;
+  }
+
+  .platform-card:nth-child(3) {
+    background: var(--cream);
+  }
+
+  .platform-icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+
+  .platform-card h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .platform-card:nth-child(3) h4 { color: var(--navy); }
+
+  .platform-card p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .platform-card:nth-child(3) p { color: var(--text-mid); }
+
+  .ads-text h2 { margin-bottom: 1.25rem; }
+
+  .ads-text p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    margin-bottom: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .ads-note {
+    background: rgba(26,106,173,0.07);
+    border-left: 3px solid var(--blue);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-top: 1.5rem;
+    font-style: italic;
+  }
+
+  /* PHOTOGRAPHY */
+  #photography { background: var(--cream); }
+
+  .photo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .photo-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .photo-block {
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    min-height: 155px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+  }
+
+  .photo-block:first-child {
+    grid-column: 1 / -1;
+    min-height: 200px;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--navy) 100%);
+    color: rgba(245,240,232,0.85);
+  }
+
+  .photo-block:nth-child(2) {
+    background: var(--sage);
+    color: rgba(245,240,232,0.85);
+  }
+
+  .photo-block:nth-child(3) {
+    background: linear-gradient(135deg, var(--mist) 0%, var(--sky) 100%);
+    color: var(--navy);
+  }
+
+  .photo-text h2 { margin-bottom: 1.25rem; }
+
+  .photo-text p {
+    font-size: 0.94rem;
+    color: var(--text-mid);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .photo-note {
+    background: rgba(74,140,111,0.08);
+    border-left: 3px solid var(--sage);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-top: 1.5rem;
+    font-style: italic;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--navy); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  #contact .section-label { color: var(--mint); }
+  #contact .section-title { color: var(--cream); margin-bottom: 1.25rem; }
+
+  .contact-desc { font-size: 0.95rem; color: var(--mist); line-height: 1.8; margin-bottom: 2rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    background: rgba(123,191,160,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item span { font-size: 0.88rem; color: var(--mist); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-weight: 400;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(184,216,240,0.18);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option { background: var(--navy); color: var(--cream); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(184,216,240,0.3); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: rgba(123,191,160,0.5); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+
+  .form-submit:hover { background: var(--leaf); }
+
+  /* FOOTER */
+  footer {
+    background: #060f1c;
+    padding: 3rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(184,216,240,0.07);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    color: var(--cream);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-logo span { color: var(--mint); }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(184,216,240,0.4);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-nav a {
+    font-size: 0.78rem;
+    color: rgba(184,216,240,0.45);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-nav a:hover { color: var(--mint); }
+
+  footer p { font-size: 0.75rem; color: rgba(184,216,240,0.25); }
+
+  /* WORK SHOWCASE */
+  #work { background: var(--white); }
+
+  .showcase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .showcase-filters {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--cream-dark);
+    background: transparent;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+
+  .filter-btn:hover { border-color: var(--sage); color: var(--sage); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    gap: 1rem;
+  }
+
+  .showcase-item { border-radius: 10px; overflow: hidden; }
+  .showcase-item.tall { grid-row: span 2; }
+  .showcase-item.wide { grid-column: span 2; }
+
+  .showcase-img {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* When real images are used, swap background-image in here */
+  .showcase-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .showcase-item:hover .showcase-img img { transform: scale(1.05); }
+
+  .showcase-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgba(7,30,53,0.88) 0%, transparent 100%);
+    transform: translateY(4px);
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .showcase-item:hover .showcase-overlay { opacity: 1; transform: translateY(0); }
+
+  .showcase-cat {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .showcase-overlay h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .showcase-overlay p {
+    font-size: 0.76rem;
+    color: rgba(184,216,240,0.7);
+    margin: 0;
+  }
+
+  .showcase-item.hidden { display: none; }
+
+  .showcase-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 0.88rem;
+    color: var(--text-light);
+  }
+
+  .showcase-cta a { color: var(--sage); text-decoration: none; font-weight: 500; }
+  .showcase-cta a:hover { color: var(--leaf); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner,
+    .about-grid,
+    .contact-inner,
+    .who-grid,
+    .photo-inner,
+    .ads-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+    .hero-visual { display: none; }
+    .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    .showcase-item.wide { grid-column: span 2; }
+    .showcase-item.tall { grid-row: span 1; }
+
+    .service-card.featured { grid-column: 1; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .stat-badge { position: relative; top: auto; right: auto; display: inline-flex; flex-direction: column; align-items: center; margin-top: 1.5rem; }
+    .ads-platforms { grid-template-columns: 1fr; }
+    .platform-card:first-child { grid-column: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.6rem; }
+    section { padding: 4rem 4%; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">OSSENA<span class="logo-dot"> ·</span> MEDIA</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ads">Ads</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#who">Who We Help</a></li>
+    <li><a href="ossena-portfolio.html">Portfolio</a></li>
+    <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-pill">📸 Photography &nbsp;·&nbsp; 🤳 Social Media &nbsp;·&nbsp; 🌏 Digital Ads</span>
+      </div>
+      <h1>Your story,<br><em>our lens.</em></h1>
+      <p class="hero-tagline">Creating digital stories through content, campaigns &amp; more.</p>
+      <p>Ossena Media helps individuals and businesses build a powerful online presence — from documenting your most important moments to running campaigns that actually reach the right people.</p>
+
+      <div class="hero-service-pills">
+        <span class="service-pill">📸 Photography</span>
+        <span class="service-pill">📱 Social Media</span>
+        <span class="service-pill">🎯 Google Ads</span>
+        <span class="service-pill">📣 Meta Ads</span>
+        <span class="service-pill">🎥 Event Documentation</span>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#contact" class="btn-outline">Book a Free Chat</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">📸</div>
+        <h4>Photography &amp; Event Docs</h4>
+        <p>Moments captured with intention — for your feed, your story, and your brand</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">📱</div>
+        <h4>Social Media</h4>
+        <p>Strategy, content &amp; community that grows your presence</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🎯</div>
+        <h4>Google &amp; Meta Ads</h4>
+        <p>Targeted campaigns that put you in front of the right audience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Services built around<br>your story</h2>
+      </div>
+      <p class="section-intro">Whether you're a business wanting more customers, or an individual wanting your celebration remembered — Ossena Media creates the digital content and campaigns to make it happen.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card featured">
+        <span class="service-icon">🎥</span>
+        <h3>Event Documentation &amp; Content Creation</h3>
+        <p>We attend your event and create engaging, shareable social media content in real time — capturing the moments that matter so your online presence reflects the energy of the day. From a milestone birthday to a business launch, every occasion deserves to be told well.</p>
+        <div class="service-tags">
+          <span class="tag tag-cream">Weddings &amp; Celebrations</span>
+          <span class="tag tag-cream">Corporate Events</span>
+          <span class="tag tag-cream">Product Launches</span>
+          <span class="tag tag-cream">Reels &amp; Stories</span>
+          <span class="tag tag-cream">Live Coverage</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <h3>Social Media Management &amp; Consulting</h3>
+        <p>Not sure where to start, or feel like you're posting into a void? We help you build a clear, practical social media strategy — and can manage it for you ongoing or guide you through doing it yourself.</p>
+        <div class="service-tags">
+          <span class="tag tag-blue">Strategy Sessions</span>
+          <span class="tag tag-green">Content Planning</span>
+          <span class="tag tag-blue">Platform Guidance</span>
+          <span class="tag tag-green">Scheduling</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">📸</span>
+        <h3>Photography</h3>
+        <p>Photography offered for events and one-off shoots — perfect for creating social media content, product imagery, or capturing a specific moment. We'll always be upfront about what we can deliver so you know exactly what to expect.</p>
+        <div class="service-tags">
+          <span class="tag tag-navy">One-Off Shoots</span>
+          <span class="tag tag-green">Event Photography</span>
+          <span class="tag tag-navy">Content Batching</span>
+          <span class="tag tag-green">Portrait Sessions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADS SECTION -->
+<section id="ads">
+  <div class="container">
+    <div class="ads-inner">
+      <div class="ads-platforms">
+        <div class="platform-card">
+          <span class="platform-icon">📣</span>
+          <h4>Meta Ads — Facebook &amp; Instagram</h4>
+          <p>Targeted campaigns that reach your ideal audience across the world's biggest social platforms.</p>
+        </div>
+        <div class="platform-card">
+          <span class="platform-icon">🔍</span>
+          <h4>Google Ads</h4>
+          <p>Show up at the top of search results when people are actively looking for what you offer.</p>
+        </div>
+        <div class="platform-card">
+          <span class="platform-icon">📊</span>
+          <h4>Strategy &amp; Reporting</h4>
+          <p style="color: var(--text-mid);">Clear, jargon-free reporting so you always know what's working and where your money is going.</p>
+        </div>
+      </div>
+
+      <div class="ads-text">
+        <div class="section-label">Google + Meta Ads</div>
+        <h2 class="section-title">Campaigns that put you in front of the right people</h2>
+        <p>Running ads without a strategy is like shouting into a crowd — you might be heard, but by whom? At Ossena Media, we build targeted Google and Meta ad campaigns with a clear goal: reaching the right audience and turning them into customers.</p>
+        <p>We handle everything from creative to copy, audience targeting to budget management — and we report back in plain language so you're always in the loop.</p>
+        <p>Whether you're running a local business, an online store, or a service brand, we'll build a campaign tailored to your budget and your goals.</p>
+        <div class="ads-note">
+          New to advertising? No problem. We're happy to walk you through the basics and recommend the right starting point for your business.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-block">
+          <div class="about-brand-name">OSSENA</div>
+          <p class="about-quote">"Your story deserves to be told — beautifully, authentically, and to the people who matter most."</p>
+          <p class="about-quote-attr">— Ossena Media</p>
+        </div>
+        <div class="stat-badge">
+          <strong>100%</strong>
+          <span>Tailored to<br>you</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-label">About Ossena Media</div>
+        <h2 class="section-title">Digital storytelling with purpose</h2>
+        <p>Ossena Media was born from a love of storytelling — and a belief that every person, celebration, and business has a story worth sharing well.</p>
+        <p>We combine photography, social media, and paid advertising to create a full-picture digital presence for our clients. Whether you need someone to show up at your event and document the day, or you want a long-term partner to grow your brand online, we're here for it.</p>
+        <p>We keep things personal, practical, and honest — no fluff, no generic packages, and no jargon you have to Google after the meeting.</p>
+
+        <ul class="value-list">
+          <li>
+            <div class="value-dot"></div>
+            <span><strong>Authentic storytelling</strong> — content that feels like you, not a brand template</span>
+          </li>
+          <li>
+            <div class="value-dot"></div>
+            <span><strong>Real results</strong> — strategy and ads built around outcomes, not vanity metrics</span>
+          </li>
+          <li>
+            <div class="value-dot"></div>
+            <span><strong>Honest &amp; transparent</strong> — we're upfront about what we can deliver and how</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Simple from start to finish</h2>
+    <p class="section-intro">No complicated onboarding. Just a clear, straightforward process so you always know what's happening next.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Free Discovery Chat</h4>
+        <p>We get to know your goals, audience, and what success looks like for you. Zero obligation.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Tailored Proposal</h4>
+        <p>We put together a clear plan — photography, social, ads, or all three — that suits your budget.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>We Get to Work</h4>
+        <p>Content is captured, campaigns are built, and your social presence starts taking shape.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Review &amp; Grow</h4>
+        <p>We check in regularly, report back clearly, and refine everything to keep improving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="container">
+    <div class="section-label">Who We Help</div>
+    <h2 class="section-title">For individuals and<br>businesses alike</h2>
+
+    <div class="who-grid">
+      <div class="who-card" data-label="Individuals">
+        <h3>Personal Milestones</h3>
+        <p>You've got a celebration coming up — and you want it documented beautifully so you can share the moment with the people who matter, and look back on it forever.</p>
+        <ul class="who-list">
+          <li>Weddings, engagements &amp; anniversaries</li>
+          <li>Milestone birthdays &amp; celebrations</li>
+          <li>Baby showers, graduations &amp; life events</li>
+          <li>Personal brand building &amp; creator support</li>
+          <li>Social media strategy for individuals</li>
+        </ul>
+      </div>
+
+      <div class="who-card" data-label="Businesses">
+        <h3>Growing Businesses</h3>
+        <p>You've got a business that deserves to be seen. Whether you want more eyes on your content or you're ready to invest in advertising, we'll help you grow the right way.</p>
+        <ul class="who-list">
+          <li>Small businesses &amp; sole traders</li>
+          <li>Hospitality, retail &amp; service industries</li>
+          <li>E-commerce brands running Google or Meta Ads</li>
+          <li>Social media audits &amp; strategy workshops</li>
+          <li>Event coverage for launches &amp; brand moments</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section id="photography">
+  <div class="container">
+    <div class="photo-inner">
+      <div class="photo-visual">
+        <div class="photo-block">Events captured with intention and warmth</div>
+        <div class="photo-block">Celebrations, in frame</div>
+        <div class="photo-block">One-off shoots for social content</div>
+      </div>
+
+      <div class="photo-text">
+        <div class="section-label">Photography</div>
+        <h2 class="section-title">Photos built for social media</h2>
+        <p>Our photography offering is designed specifically to support your digital presence — not just produce beautiful images, but create content that works on Instagram, Facebook, your website, and beyond.</p>
+        <p>We offer photography at events we're already documenting for you, as well as standalone one-off shoots for product imagery, portraits, or content batching sessions.</p>
+        <p>Photography is a growing part of what we offer at Ossena Media, and we're always upfront about what we can deliver — so you'll know what to expect before you commit.</p>
+        <div class="photo-note">
+          Photography can be added to an event documentation package, or booked as a standalone session. Reach out and we'll chat about whether it's the right fit for your needs.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SHOWCASE -->
+<section id="work">
+  <div class="container">
+    <div class="showcase-header">
+      <div>
+        <div class="section-label">Our Work</div>
+        <h2 class="section-title">Stories we've helped tell</h2>
+      </div>
+      <a href="ossena-portfolio.html" class="btn-primary" style="white-space:nowrap;">View Full Portfolio →</a>
+    </div>
+
+    <!-- Category filter strip -->
+    <div class="showcase-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="social">Social Media</button>
+      <button class="filter-btn" data-filter="photography">Photography</button>
+      <button class="filter-btn" data-filter="ads">Campaigns</button>
+    </div>
+
+    <!-- Masonry-style showcase grid -->
+    <div class="showcase-grid" id="showcaseGrid">
+
+      <div class="showcase-item tall" data-cat="events">
+        <div class="showcase-img" style="background: linear-gradient(160deg,#1a6aad 0%,#0c3d6e 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Events</span>
+            <h4>Corporate Launch Night</h4>
+            <p>Live event coverage &amp; social content</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item" data-cat="photography">
+        <div class="showcase-img" style="background: linear-gradient(135deg,#4a8c6f 0%,#2d6b50 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Photography</span>
+            <h4>Brand Portrait Session</h4>
+            <p>Content batch shoot</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item" data-cat="ads">
+        <div class="showcase-img" style="background: linear-gradient(135deg,#3a9bd5 0%,#1a6aad 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Campaigns</span>
+            <h4>Meta Ad Campaign</h4>
+            <p>Facebook &amp; Instagram awareness</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item wide" data-cat="social">
+        <div class="showcase-img" style="background: linear-gradient(135deg,#0c3d6e 0%,#3a9bd5 60%,#7bbfa0 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Social Media</span>
+            <h4>Restaurant Content Strategy</h4>
+            <p>3-month content plan &amp; ongoing management</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item" data-cat="events">
+        <div class="showcase-img" style="background: linear-gradient(160deg,#7bbfa0 0%,#4a8c6f 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Events</span>
+            <h4>30th Birthday Celebration</h4>
+            <p>Full event documentation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item tall" data-cat="photography">
+        <div class="showcase-img" style="background: linear-gradient(160deg,#b8d8f0 0%,#1a6aad 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Photography</span>
+            <h4>Product Shoot</h4>
+            <p>E-commerce imagery for social &amp; web</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item" data-cat="ads">
+        <div class="showcase-img" style="background: linear-gradient(135deg,#0c3d6e 0%,#071e35 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Campaigns</span>
+            <h4>Google Search Campaign</h4>
+            <p>Local service business — lead gen</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item" data-cat="social">
+        <div class="showcase-img" style="background: linear-gradient(135deg,#4a8c6f 0%,#3a9bd5 100%);">
+          <div class="showcase-overlay">
+            <span class="showcase-cat">Social Media</span>
+            <h4>Retail Brand Audit</h4>
+            <p>Strategy workshop &amp; content calendar</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="showcase-cta">
+      <p>These are placeholder tiles — your real images slot straight in. <a href="ossena-portfolio.html">Explore the full portfolio →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's start telling<br>your story</h2>
+        <p class="contact-desc">Whether you've got an event coming up, want to talk ads strategy, or just want to figure out where to start with your social media — we'd love to hear from you. No pressure, just a chat.</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <span>hello@ossenamedia.com.au</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <span>Based in Australia — available nationwide &amp; globally</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📲</div>
+          <span>@ossenamedia on Instagram</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌏</div>
+          <span>Photography · Social Media · Google + Meta Ads</span>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your surname">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>I'm interested in</label>
+          <select>
+            <option value="">Choose a service...</option>
+            <option>Event Documentation &amp; Content</option>
+            <option>Social Media Management</option>
+            <option>Social Media Consulting / Strategy</option>
+            <option>Photography</option>
+            <option>Google Ads</option>
+            <option>Meta Ads (Facebook &amp; Instagram)</option>
+            <option>A combination of services</option>
+            <option>Not sure yet — let's chat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell us about your project</label>
+          <textarea placeholder="What's coming up, or what are you hoping to achieve? Any details are helpful."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OSSENA <span>·</span> MEDIA</div>
+  <p class="footer-tagline">Your story, our lens.</p>
+  <ul class="footer-nav">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ads">Ads</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#who">Who We Help</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p>© 2025 Ossena Media · Photography · Social Media · Google + Meta Ads · All rights reserved</p>
+</footer>
+
+<script>
+  // Showcase filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.showcase-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(item => {
+        item.classList.toggle('hidden', f !== 'all' && item.dataset.cat !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
